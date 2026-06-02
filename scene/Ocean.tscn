@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://bflaihip3d7sr"]
+
+[ext_resource type="Shader" uid="uid://bxk1mgn2qvc6x" path="res://scrip/3d2shader_ocean.gdshader" id="1_i4tqo"]
+[ext_resource type="Texture2D" uid="uid://b46wfho6r210k" path="res://texture/Water_002_NORM.jpg" id="2_l3h8x"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_t0aqu"]
+size = Vector2(100, 100)
+subdivide_width = 128
+subdivide_depth = 128
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_s85nn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s85nn"]
+render_priority = 0
+shader = ExtResource("1_i4tqo")
+shader_parameter/near = 0.3
+shader_parameter/far = 120.0
+shader_parameter/shore_threshold = 0.84100003831756
+shader_parameter/shore_color = Color(1, 1, 1, 1)
+shader_parameter/deep_color = Color(0.062564924, 0.16268161, 0.2670768, 1)
+shader_parameter/shallow_color = Color(0.37921107, 0.6689712, 0.8684205, 1)
+shader_parameter/wave_noise = SubResource("NoiseTexture2D_s85nn")
+shader_parameter/amplitude = 0.665
+shader_parameter/speed = 1.0
+shader_parameter/normal_map = ExtResource("2_l3h8x")
+shader_parameter/normal_strength = -0.94
+shader_parameter/normal_scale = 16.39300077796898
+shader_parameter/light_dir = Vector3(0.6, 0.8, 0.4)
+shader_parameter/_Shadow = Color(0.03169073, 0.20286417, 0.44319987, 1)
+shader_parameter/_Mid = Color(0, 0, 0.8509804, 1)
+shader_parameter/_Highlight = Color(0.26169246, 0.48439997, 0.85142857, 1)
+shader_parameter/_step1 = 0.3
+shader_parameter/_step2 = 0.7
+shader_parameter/_RimThreshould = 0.0
+shader_parameter/_RimStrength = 0.0
+shader_parameter/_SpecularSize = 0.0
+shader_parameter/_SpecularStrengthen = 0.0
+shader_parameter/_SpecularPower = 0.0
+
+[node name="Node3D" type="Node3D" unique_id=644227053]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1433881933]
+mesh = SubResource("PlaneMesh_t0aqu")
+surface_material_override/0 = SubResource("ShaderMaterial_s85nn")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1634735674]
+transform = Transform3D(1, 0, 0, 0, -0.92050487, 0.3907311, 0, -0.3907311, -0.92050487, 0, 0, 0)
+light_energy = 0.0
+sky_mode = 1

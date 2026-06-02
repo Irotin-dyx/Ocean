@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://4hq7wrfb47hx"]
+
+[ext_resource type="Shader" uid="uid://ct4abato5myna" path="res://scrip/cartoon.gdshader" id="1_gl4or"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_gl4or"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eete0"]
+render_priority = 0
+shader = ExtResource("1_gl4or")
+shader_parameter/_Shadow = Color(0.03274138, 0.19233164, 0.010339268, 1)
+shader_parameter/_Mid = Color(0.22859186, 0.48322308, 9.62615e-08, 1)
+shader_parameter/_Highlight = Color(0, 0.6972014, 0, 1)
+shader_parameter/_step1 = 0.30000001425
+shader_parameter/_step2 = 0.70000003325
+shader_parameter/_RimThreshould = 0.814000038665
+shader_parameter/_RimStrength = 1.0
+shader_parameter/_SpecularSize = 0.99600004731
+shader_parameter/_SpecularStrengthen = 1.0
+shader_parameter/_SpecularPower = 0.5
+
+[node name="Node3D" type="Node3D" unique_id=715114407]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=204625689]
+mesh = SubResource("SphereMesh_gl4or")
+surface_material_override/0 = SubResource("ShaderMaterial_eete0")
